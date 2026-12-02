@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prempeh College</title>
+  
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #333333;
+        }
+
+        h1 {
+            text-align: center;
+            color: black;
+            padding: 20px;
+        }
+
+        .layout-container {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .image-side {
+            flex: 0 0 35%;
+        }
+
+        .small-crest {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .text-side {
+            flex: 1;
+        }
+
+        .text-side h2 {
+            color: #006400;
+            margin-top: 0;
+        }
+
+        .text-side p {
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .history-container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 50px;
+        }
+
+        .left-column,
+        .right-column {
+            flex: 1;
+        }
+
+        .right-column {
+            padding-top: 65px;
+        }
+
+        .history-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 30px;
+            display: inline-block;
+            border-bottom: 4px solid #006400;
+            padding-bottom: 10px;
+        }
+
+        .history-text p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: black;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .cta-section {
+            background-color: #f4f4f4;
+            padding: 80px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cta-box {
+            background-color: #ffffff;
+            padding: 50px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+            border-top: 6px solid #006400;
+        }
+
+        .cta-box h2 {
+            font-size: 28px;
+            color: #222;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .cta-box p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .btn-join {
+            background-color: #006400;
+            color: #ffffff;
+            border: 2px solid #006400;
+        }
+
+        .btn-join:hover {
+            background-color: #004d00;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,100,0,0.3);
+        }
+
+        .btn-achievements {
+            background-color: #FFD700;
+            color: #111111;
+            border: 2px solid #FFD700;
+        }
+
+        .btn-achievements:hover {
+            background-color: #e6c200;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,215,0,0.3);
+        }
+
+        .achievements-gallery {
+            padding: 80px 5%;
+            background-color: #ffffff;
+            text-align: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .achievements-gallery h2 {
+            font-size: 38px;
+            color: #006400;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            color: #555;
+            margin-bottom: 50px;
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .gallery-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .gallery-item {
+            background: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            width: 45%;
+            min-width: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            padding: 25px 20px;
+            background-color: #ffffff;
+            color: #222;
+            font-weight: 700;
+            font-size: 20px;
+            text-align: center;
+            border-top: 4px solid #FFD700;
+        }
+      .bod {background: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            width: 45%;
+            min-width: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #eee;
+        
+      }
+
+        @media (max-width: 768px) {
+            .layout-container,
+            .history-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .image-side {
+                display: flex;
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+
+            .right-column {
+                padding-top: 0;
+            }
+
+            .gallery-item {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .button-group} {
+                flex-direction: }
+              
+
+                
+    </style>
+</head>
+
+<body>
+
+    <h1><strong>PREMPEH COLLEGE MATHS OLYMPIAD TEAM</strong></h1>
+
+
+    <div class="layout-container">
+
+        <div class="image-side">
+            <img src="C.png" alt="Prempeh College Crest" class="small-crest">
+        </div>
+
+        <div class="text-side">
+            <h2>Prempeh College</h2>
+            <p>
+                Prempeh College is a public secondary boarding school for boys in Kumasi, the capital of the Ashanti Region of Ghana. Founded in 1949, it was established through the joint efforts of the Asanteman traditional authority, the British Colonial Government, the Methodist Church Ghana and the Presbyterian Church of Ghana. The school is named after the Asantehene, Sir Osei Tutu Agyeman Prempeh II, who donated the land on which it was built, and it was modelled on Eton College in England.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="history-container">
+
+        <div class="left-column">
+            <h2 class="history-title">Prempeh College History</h2>
+
+            <div class="history-text">
+                <p>
+                    In the early 1940s, the British Colonial Government invited the Presbyterian and Methodist Churches to help establish a school in the middle belt of Ghana. Having already built successful schools in the Southern zone, these churches were tasked with serving the northern sector.
+                  
+              
+                </p>
+              
+
+                <p>
+                    Despite delays caused by the Second World War, Prempeh College was designed in 1948 by British modernist architects Maxwell Fry and Jane Drew. Compared to other works by Jane Drew in the Ashanti region, the Prempeh College campus incorporated unique modernist refinements.
+                </p>
+            </div>
+        </div>
+
+        <div class="right-column">
+            <div class="history-text">
+                <p>
+                    This is detailed by Iain Jackson and Jessica Holland in their book, <em>The Architecture of Edwin Maxwell Fry and Jane Drew: Twentieth Century Pioneer Modernism and the Tropics.</em>
+                </p>
+
+                <p>
+                    According to the Ashanti Pioneer newspaper, the opening ceremony took place on February 5, 1949. During the event, Major C. O. Butler, the Chief Commissioner of Ashanti, addressed the crowd:
+                </p>
+
+                <p style="font-style: italic; border-left: 3px solid #FFD700; padding-left: 15px; color: #444;">
+                    "There is a great and growing need for training men to take up posts of responsibility, not just as clerks in offices, but in Agricultural Education, Mining, Forestry, Architecture, Engineering, and Building. The future development of Ashanti and the Gold Coast largely depends on Africans filling these technical posts."
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <section class="cta-section">
+        <div class="cta-box">
+            <h2>Ready to Challenge Your Mind?</h2>
+
+            <p>
+                Join the prestigious Prempeh College Math Olympiad Club and represent Ghana on the global stage.
+            </p>
+
+            <div class="button-group">
+                <a href="#" class="btn btn-join">Join the Club</a>
+                <a href="#achievements" class="btn btn-achievements">View Achievements</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="achievements-gallery" id="achievements">
+        <h2>Our Recent Achievements</h2>
+
+        <p class="subtitle">
+            The Prempeh College Math Olympiad Club has a proud history of excellence. Our students consistently compete on the global stage, including the International Mathematics Olympiad and SIMOC.
+        </p>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+                <img src="J.png"alt="Joel Boateng Yamoah representing Ghana">
+                <div class="gallery-caption">Selected to Represent Ghana</div>
+            </div>
+          <div class="gallery-item">
+
+          <img src="M.png "" alt="SIMOC and IMOC Medal Winner">
+                <div class="gallery-caption">SIMOC & IMOC Medal Winner</div>
+            </div>
+          
+
+        </div>
+      <div class="gallery-grid">
+
+        <div class="gallery-item">
+        <img src="D.png">
+      <H3> DENZEL APPAU.<br>
+        GHANA'S TOP SCORER AT IMO 2026
+        </H3>
+      </div>
+
+    </div>
+     <strong>  Prempeh College is committed to nurturing academic excellence,
+       building talent,<br>
+       and preparing students to excel beyond the classroom. <br>
+      <mark> Through dedication, discipline, and a strong culture of learning,</mark> <br>
+       the college equips its students to compete on bigger international stages, <br>
+       such as the International Mathematical Olympiad (IMO), <br>
+       and make their mark on the world.</strong>
+      
+    </section>
+
+  
+
+</body>
+</html>
